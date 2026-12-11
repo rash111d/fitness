@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Мои записи{% endblock %}{% block content %}<h1>Мои записи</h1>
+{% for booking in bookings %}<article class="training"><h2>{{ booking.training.title }}</h2><p>Дата тренировки: <b>{{ booking.training.starts_at|date:"d.m.Y H:i" }}</b></p><p>Тренер: <b>{{ booking.training.trainer_name }}</b></p><p>Комментарий: {{ booking.comment|default:"—" }}</p><p>Статус: <b>{{ booking.get_status_display }}</b></p>
+{% if booking.status == "active" and booking.training.starts_at > now %}<form method="post" action="{% url 'cancel_booking' booking.pk %}">{% csrf_token %}<button class="danger" type="submit">Отменить запись</button></form>{% endif %}</article>{% empty %}<section class="panel">У вас пока нет записей.</section>{% endfor %}{% endblock %}

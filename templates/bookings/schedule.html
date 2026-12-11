@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Расписание — Фитнес-клуб{% endblock %}{% block content %}
+<h1>Расписание тренировок</h1>
+<section class="panel"><h3>Поиск и фильтр</h3><form method="get" class="inline">{{ filter_form.as_p }}<button type="submit">Применить</button><a class="btn" href="{% url 'schedule' %}" style="background:#687386">Сбросить</a></form></section>
+{% if trainings %}<section class="panel stats"><h3>Сводка по найденным тренировкам</h3>
+Тренировок: <b>{{ summary.training_count }}</b> · Свободных мест: <b>{{ summary.places_sum|default:0 }}</b> · Среднее мест: <b>{{ summary.places_avg|default:0|floatformat:2 }}</b><br>
+Минимум мест: <b>{{ summary.places_min|default:0 }}</b> · Максимум мест: <b>{{ summary.places_max|default:0 }}</b>
+</section>
+{% for training in trainings %}<article class="training"><h2><a href="{% url 'training_detail' training.pk %}">{{ training.title }}</a></h2><div class="grid"><div>Направление: <b>{{ training.direction }}</b></div><div>Тренер: <b>{{ training.trainer_name }}</b></div><div>Дата: <b>{{ training.starts_at|date:"d.m.Y" }}</b></div><div>Время: <b>{{ training.starts_at|date:"H:i" }}</b></div><div>Свободные места: <b>{% if training.available_places %}{{ training.available_places }}{% else %}Мест нет{% endif %}</b></div><div>Активных записей: <b>{{ training.active_bookings }}</b></div></div></article>{% endfor %}
+{% else %}<section class="panel">Тренировки не найдены.</section>{% endif %}{% endblock %}
